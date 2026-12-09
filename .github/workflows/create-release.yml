@@ -52,9 +52,6 @@ jobs:
       - name: Check chapters for known issues
         run: python3 scripts/check_chapters.py
 
-      - name: Speed up apt-get steps
-        uses: abbbi/github-actions-tune@81fb919e588c20b7ab52b2cac097d2efd765c714  # v1
-
       - name: Install requirements
         run: sh scripts/install_requirements.sh > /dev/null
 

@@ -105,9 +105,6 @@ jobs:
           python-version-file: .python-version
           cache: pip
 
-      - name: Speed up apt-get steps
-        uses: abbbi/github-actions-tune@81fb919e588c20b7ab52b2cac097d2efd765c714  # v1
-
       - name: Install requirements (apt and python)
         run: sh scripts/install_requirements.sh > /dev/null
 
