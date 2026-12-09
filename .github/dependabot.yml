@@ -4,9 +4,11 @@ updates:
     directory: /
     schedule:
       interval: quarterly
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
     groups:
       github-actions:
         patterns:
           - '*'
-    cooldown:
-      default-days: 7
