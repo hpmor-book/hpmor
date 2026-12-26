@@ -182,7 +182,11 @@ To translate the book, it is recommended to fork this repository, and check
 back from time to time for updates. Also, do open an issue or PR against
 this file to add the translation!
 
-It is recommended to use `polyglossia` (not `babel`).
+Tips:
+
+* Use `polyglossia` (not `babel`)
+* Create a central glossary to harmonize expressions ([example](https://github.com/entorb/hpmor-de/blob/main/chapters/0woerterbuch.csv))
+* Keep the original English text as a comment above each paragraph to allow for later fine-tuning. ([example](https://github.com/entorb/hpmor-de/blob/main/chapters/hpmor-chapter-001.tex))
 
 ### Known translations
 
