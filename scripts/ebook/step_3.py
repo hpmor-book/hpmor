@@ -51,6 +51,21 @@ if __name__ == "__main__":
         flags=re.DOTALL,
     )
 
+    # pandoc drops \footnotemark and \footnotetext, so join them into \footnote
+    # author's notes: the lookbehind skips the definition in hp-markup.tex
+    cont = re.sub(
+        r"(?<!\{)(?:\\protect)?\\authorsnotefootnotemark(?:\{\})?(.*?)\\authorsnotetext\{([^{}]*)\}",
+        r"\\footnote{Author's note: \2}\1",
+        cont,
+        flags=re.DOTALL,
+    )
+    # section titles in chapter 64
+    cont = re.sub(
+        r"\\protect\\footnotemark\}%?\s*\\footnotetext\{((?:[^{}]|\{[^{}]*\})*)\}",
+        r"\\footnote{\1}}",
+        cont,
+    )
+
     # some cleanup
     cont = cont.replace("\\hplettrineextrapara\n", "")
 
@@ -114,8 +129,8 @@ if __name__ == "__main__":
     )
 
     cont = re.sub(
-        r"\\OmakeIVspecialsection[^\n]+\{Twilight\}.*?\n\n",
-        r"\\section{Utilitarian Twilight}\n",
+        r"\\OmakeIVspecialsection[^\n]+\{Twilight\}(.*?)\n\n",
+        r"\\section{\1\n",
         cont,
         flags=re.DOTALL,
         count=1,

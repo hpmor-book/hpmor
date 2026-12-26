@@ -141,6 +141,14 @@ if __name__ == "__main__":
         cont = cont.replace("<h2>", f"<h2_DONE>{chapter_no}. ", 1)
     cont = cont.replace("<h2_DONE>", "<h2>")
 
+    # step_7.sh takes the table of contents from the title attribute
+    # otherwise the footnote number becomes part of the chapter name
+    cont = re.sub(
+        r'<(h[23])>([^<]*)(<a\s[^>]*class="footnote-ref")',
+        lambda m: f'<{m[1]} title="{" ".join(m[2].split())}">{m[2]}{m[3]}',
+        cont,
+    )
+
     # fix double rules
     # cont = cont.replace("<hr />\n<hr />", "<hr />")
     cont = re.sub(
