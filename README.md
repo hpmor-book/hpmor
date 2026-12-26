@@ -191,6 +191,7 @@ translations of this edition.
 
 * French: [kamaradclimber/hpmor](https://github.com/kamaradclimber/hpmor) and [yeKcim/hpmor](https://github.com/yeKcim/hpmor)
 * [German](https://github.com/entorb/hpmor-de)
+* [Polish](https://github.com/filimonov/hpmor-pl)
 * [Vietnamese](https://github.com/MarkKoro/hpmor-vietnamese)
 * [Esperanto](https://github.com/norwd/hpmor) (in progress)
 
